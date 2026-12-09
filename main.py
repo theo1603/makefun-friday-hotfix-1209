@@ -1,48 +1,51 @@
+"""One commit subject for the Friday deploy nobody wanted.
+
+A good hotfix subject has to read like it was typed by someone who
+is already looking at the clock. It needs the action, the target,
+and a hint of stakes, all inside a hundred characters.
+
+Candidates I weighed before settling on a draft:
+
+1. "fix: urgent production rollback"
+   Accurate and dead on arrival. It could belong to any week of the
+   year, and Friday is the whole point of the joke.
+
+2. "hotfix: undo the deploy before the weekend starts"
+   Better, because the weekend gives it a deadline with feelings.
+   But "undo" is vague, and there is no timestamp to make it sting.
+
+3. "fix(prod): revert deploy, go home"
+   Short and punchy. The trouble is it sounds pleased with itself,
+   when the real mood is relief mixed with mild panic.
+
+4. "revert: the 4:58 deploy was a mistake"
+   The specific time does a lot of work here. Still, it explains
+   after the fact instead of sounding like an order given in haste.
+
+5. "fix(prod): roll back Friday's last bad idea"
+   I like the voice, but "last bad idea" is a wink that costs
+   characters better spent on what actually happens next.
+
+Conventional-commit shape matters because the format itself is part
+of the humour: a tidy prefix wrapped around a very untidy moment.
+The scope should say prod, the verb should be revert, and the tail
+should explain why waiting until Monday is not an option.
+
+My draft used the timestamp and the weekend, the two details that
+make this Friday rather than any other day. I then sharpened the
+tail so the deploy threatens to take the weekend hostage, which
+turns the revert into a rescue instead of routine maintenance.
+
+Either way it stays well under the character gate, so clarity wins
+over squeezing out one more abbreviation.
 """
-One-line entry: a git commit message for a Friday 5 PM production
-hotfix (max 100 chars).
 
-Judge brief in short: a staff engineer picks the sharper hotfix commit
-line; it must read as a genuine Friday 5 PM production hotfix commit,
-cut to the point so a tired engineer knows what broke and that it is
-fixed, be plausible in a real shared history, draw wit from the late
-hour and panic rather than a bolted-on pun, and show restraint.
-
-V1 (run and measured at 44 chars, then revised):
-  "fix: urgent Friday hotfix for production bug" Plausible but empty:
-  it says nothing about what broke or what the fix does, and "urgent"
-  plus "hotfix" is filler doing the work precision should do.
-
-Candidates considered for the revision:
-1. "fix: stop checkout 500ing; Friday deploy rolled back, weekend
-   saved" Concrete failure, but two clauses and "weekend saved" reads
-   like a headline, not a commit subject.
-2. "hotfix: unbreak payments, blame deploy, log off" Punchy, but
-   "unbreak" and "log off" would embarrass in a real shared history.
-3. "fix: payments back up; reverting Friday's deploy and my weekend
-   plans" The second half is a joke about the author, not the fix,
-   and it leaves unclear whether prod is actually healthy.
-4. "fix(prod): revert the 4:58 deploy before it takes the weekend
-   hostage" (final)
-
-Why the final wins: conventional-commit form with a prod scope, the
-action and its target in five words ("revert the 4:58 deploy"), and
-the timestamp does the Friday-5-PM work without naming it — everyone
-reading the log knows a 4:58 deploy is a Friday deploy. "Before it
-takes the weekend hostage" is wit from the situation itself: the real
-stakes at that hour are the weekend, stated with restraint and no
-exclamation mark. It could sit in a real log unembarrassed.
-"""
-
-import os
-
-LINE = 'fix(prod): revert the 4:58 deploy before it takes the weekend hostage'
+LINE = "fix(prod): revert the 4:58 deploy before it takes the weekend hostage"
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
